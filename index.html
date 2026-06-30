@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyleaMUN 2027 UNGA Study Guide</title>
+  <style>
+    :root{
+      --ink:#232323;
+      --muted:#5f6368;
+      --pylea-blue:#0047b3;
+      --deep-blue:#0b1f3a;
+      --gold:#c9a227;
+      --paper:#fffdf7;
+      --panel:#ffffff;
+      --line:#d8d2bd;
+      --soft:#f4efe1;
+      --danger:#9b1c1c;
+      --un-blue:#1f6feb;
+      --rights:#174a7c;
+      --media:#6b4b00;
+      --caution:#7f1d1d;
+      --shadow:0 14px 32px rgba(0,0,0,.12);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Georgia, "Times New Roman", serif;
+      background:linear-gradient(180deg,#f8f2df 0%,#fffaf0 35%,#f5eddc 100%);
+      color:var(--ink);
+      line-height:1.55;
+    }
+    .page{
+      width:min(1180px,94vw);
+      margin:24px auto 48px;
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    header.letterhead{
+      display:grid;
+      grid-template-columns:1fr auto 1fr;
+      align-items:center;
+      gap:24px;
+      padding:22px 34px 18px;
+      border-bottom:4px double var(--gold);
+      background:linear-gradient(135deg,#ffffff 0%,#f5efdc 100%);
+    }
+    .contact{font-size:.92rem;color:#333;line-height:1.45}
+    .contact.right{text-align:right}
+    .logoWrap{text-align:center}
+    .logoWrap img{width:112px;max-width:22vw;height:auto;display:block;margin:auto}
+    .logoText{font-size:.8rem;color:var(--muted);margin-top:4px}
+    .hero{
+      padding:34px 42px 30px;
+      background:radial-gradient(circle at top right, rgba(201,162,39,.18), transparent 35%), linear-gradient(135deg,#101a2c 0%,#273a53 100%);
+      color:white;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:after{
+      content:"";
+      position:absolute;inset:auto -80px -120px auto;
+      width:360px;height:360px;border-radius:50%;
+      border:28px solid rgba(201,162,39,.16);
+    }
+    h1{font-size:clamp(1.2rem,2.7vw,2.64rem);line-height:1.05;margin:0 0 10px;letter-spacing:.03em;text-transform:uppercase;color:#f4d675}
+    .subtitle{font-size:clamp(1.1rem,2.4vw,1.65rem);margin:0;color:#f7f3e8}
+    .tagline{max-width:930px;margin:18px 0 0;font-size:1.05rem;color:#eae5d5}
+    .controls{
+      display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+      padding:18px 42px;background:#fff;border-bottom:1px solid var(--line);
+      position:sticky;top:0;z-index:10;
+    }
+    button,.nav a{
+      border:1px solid var(--gold);background:#fff8e3;color:#2b2b2b;border-radius:999px;
+      padding:9px 14px;font-family:inherit;font-weight:bold;cursor:pointer;text-decoration:none;
+      box-shadow:0 2px 7px rgba(0,0,0,.06);
+    }
+    button:hover,.nav a:hover{background:#f1df9b}
+    main{padding:28px 42px 44px}
+    h2{font-size:1.45rem;margin:0;color:var(--deep-blue)}
+    h3{font-size:1.2rem;margin:22px 0 8px;color:#4a2f00}
+    h4{font-size:1.05rem;margin:18px 0 6px;color:var(--deep-blue)}
+    p{margin:.55rem 0}
+    main p, main li, main td{
+      text-align:justify;
+      text-justify:inter-word;
+    }
+    main h2, main h3, main h4, main th, .nav a, .label, .callout-title{
+      text-align:left;
+    }
+    .nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+    .note{
+      border-left:6px solid var(--gold);background:#fff8e5;padding:16px 18px;border-radius:12px;margin:16px 0;
+    }
+    .warning{border-left-color:var(--danger);background:#fff1f1}
+    details.section{
+      border:1px solid var(--line);border-radius:var(--radius);margin:18px 0;background:var(--panel);overflow:hidden;
+      box-shadow:0 6px 18px rgba(0,0,0,.05);
+    }
+    details.section>summary{
+      cursor:pointer;list-style:none;padding:18px 22px;background:linear-gradient(90deg,#f0e2b8,#fff6dc);font-weight:bold;
+      display:flex;align-items:center;gap:10px;
+    }
+    details.section>summary::-webkit-details-marker{display:none}
+    details.section>summary:before{content:"▸";font-size:1.2rem;color:var(--danger);transition:.2s transform}
+    details.section[open]>summary:before{transform:rotate(90deg)}
+    .content{padding:20px 22px 24px}
+    .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .three-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .card{
+      border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,.05)
+    }
+    .card h4{margin-top:0}
+    .label{display:inline-block;font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;font-weight:bold;padding:3px 8px;border-radius:999px;background:#eee;color:#333;margin-bottom:8px}
+    .label.rights{background:#e6efff;color:#174a7c}.label.media{background:#fff1c7;color:#6b4b00}.label.caution{background:#ffe7e7;color:#7f1d1d}.label.un{background:#e8f2ff;color:#1f4f8b}.label.global{background:#eef5de;color:#4c5f39}
+    table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:.95rem;background:#fff}
+    th,td{border:1px solid var(--line);vertical-align:top;padding:10px 12px}
+    th{background:#efe3bd;color:#1b1b1b;text-align:left}
+    tr:nth-child(even) td{background:#fffaf0}
+    .role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
+    .role-card{border:1px solid var(--line);border-radius:18px;background:#fff;padding:16px;position:relative;overflow:hidden}
+    .role-card:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--un-blue),var(--gold),var(--caution))}
+    .seat{font-weight:bold;color:var(--deep-blue);margin-top:4px}
+    .portfolio-list{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+    details.portfolio-card{border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 8px 18px rgba(0,0,0,.06);overflow:hidden}
+    details.portfolio-card>summary{cursor:pointer;list-style:none;padding:14px 18px;background:linear-gradient(90deg,#fff8df,#eef4ff);border-bottom:1px solid var(--line)}
+    details.portfolio-card>summary::-webkit-details-marker{display:none}
+    details.portfolio-card h3{display:inline;margin:0;color:var(--deep-blue);font-size:1.05rem}
+    .portfolio-body{padding:16px 18px 18px}
+    .module-card{border:1px solid #e4dcc6;border-radius:16px;background:#fffdf8;padding:14px}
+    .module-card h4{margin:0 0 8px;color:var(--danger)}
+    .module-card p{margin:6px 0}
+    .field{font-weight:bold;color:var(--deep-blue)}
+    .sample-note{margin-top:10px;padding:10px 12px;border-left:4px solid var(--gold);background:#fff7dc;border-radius:8px;font-size:.92rem}
+    .callout-title{font-weight:bold;color:var(--danger)}
+    ul{margin-top:6px}.small{font-size:.9rem;color:var(--muted)}
+    footer{border-top:4px double var(--gold);padding:18px 34px;text-align:center;background:#fff;color:#333;font-size:.92rem}
+    .print-only{display:none}
+    @media (max-width:760px){
+      header.letterhead{grid-template-columns:1fr;text-align:center}.contact.right{text-align:center}.contact{text-align:center}
+      .hero,main,.controls{padding-left:22px;padding-right:22px}
+      .two-col,.three-col{grid-template-columns:1fr}.controls{position:static}
+    }
+    @media print{
+      body{background:#fff}.page{width:100%;margin:0;border:0;box-shadow:none;border-radius:0}
+      .controls{display:none} details.section{page-break-inside:avoid;box-shadow:none} details.section>summary{background:#eee}
+      a{color:#000;text-decoration:none}.print-only{display:block}.hero{color:#000;background:#fff;border-bottom:2px solid #000} h1{color:#000}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="letterhead">
+      <div class="contact">
+        <strong>1st Middle School of Pylaia</strong><br>
+        4 Isminis Str.<br>
+        Pylaia, Thessaloniki - 55535
+      </div>
+      <div class="logoWrap">
+        <img src="https://pyleamun.github.io/studyguide-historical/PyleaMUN_finalstamp.png" alt="PyleaMUN Logo">
+        <div class="logoText">PyleaMUN 2027</div>
+      </div>
+      <div class="contact right">
+        +30 2310329199<br>
+        pyleamun@gmail.com<br>
+        <a href="https://pyleamun.github.io/pyleaMUN2027/">https://pyleamun.github.io/pyleaMUN2027/</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>UN General Assembly Study Guide</h1>
+      <p class="subtitle">The Universal Right to Truth</p>
+      <p class="tagline">Establishing international norms against state-sponsored disinformation in the post-truth era.</p>
+    </section>
+
+    <div class="controls">
+      <button onclick="openAll()">Expand all</button>
+      <button onclick="closeAll()">Collapse all</button>
+      <button onclick="printGuide()">Print</button>
+    </div>
+
+    <main>
+
+      <section class="note" id="designation">
+        <p class="callout-title">Official Committee Designation</p>
+        <p><strong>Committee:</strong> UN General Assembly (UNGA)</p>
+        <p><strong>Topic:</strong> The Universal Right to Truth: Establishing International Norms Against State-Sponsored Disinformation</p>
+        <p><em>Addressing the &quot;Post-Truth&quot; era and debating whether access to factual information is a human right.</em></p>
+      </section>
+      <h2>Quick Navigation</h2>
+      <nav class="nav">
+        <a href="#overview">1. Committee Overview</a>
+        <a href="#intro">2. Introduction to the Topic</a>
+        <a href="#terms">3. Key Terms</a>
+        <a href="#legal">4. Legal Background</a>
+        <a href="#issues">5. Main Issues</a>
+        <a href="#cases">6. Case Studies</a>
+        <a href="#timeline">7. Timeline</a>
+        <a href="#action">8. Previous Action</a>
+        <a href="#blocs">9. Bloc Positions</a>
+        <a href="#solutions">10. Possible Solutions</a>
+        <a href="#questions">11. Resolution Questions</a>
+        <a href="#sources">12. Research Sources</a>
+      </nav>
+
+      <details class="section" id="overview" open>
+        <summary><h2>1. Committee Overview</h2></summary>
+        <div class="content">
+          <div class="two-col">
+            <div class="card">
+              <span class="label un">Committee</span>
+              <h4>United Nations General Assembly (UNGA)</h4>
+              <p>The General Assembly gives every UN Member State one vote and provides the broadest forum for debating universal principles, international norms and human-rights-based responses to global challenges.</p>
+            </div>
+            <div class="card">
+              <span class="label rights">Topic</span>
+              <h4>The Universal Right to Truth</h4>
+              <p><strong>Full topic:</strong> The Universal Right to Truth: Establishing International Norms Against State-Sponsored Disinformation.</p>
+              <p><em>Addressing the &quot;Post-Truth&quot; era and debating whether access to factual information is a human right.</em></p>
+            </div>
+          </div>
+
+          <div class="note">
+            <p class="callout-title">Student Officers</p>
+            <p><strong>Chair:</strong> Vangelis Papadopoulos, President of the GA</p>
+            <p><strong>Co-Chair:</strong> Ioanna Zarogianni, Deputy President of the GA</p>
+            <p><strong>Vice-Chair:</strong> Winner of Best Committee Chair Award</p>
+          </div>
+
+          <h3>Core Question</h3>
+          <p>Should access to truthful and factual information be recognised as a universal human right, or should the international community strengthen already existing rights, such as freedom of expression, access to information and the right to truth for victims of human rights violations?</p>
+
+          <div class="note warning">
+            <p class="callout-title">Central Dilemma</p>
+            <p>A resolution that gives governments excessive authority to define truth may become a censorship tool. A resolution that does nothing may leave societies vulnerable to organised deception, foreign manipulation, AI-generated falsehoods and attacks on democratic trust.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="section" id="intro">
+        <summary><h2>2. Introduction to the Topic</h2></summary>
+        <div class="content">
+          <p>The United Nations General Assembly is the most appropriate forum for debating universal norms on disinformation, public access to factual information and the protection of democratic debate because all UN Member States are represented within it. The issue before delegates is not simply whether false information is harmful; it is whether the international community can define and protect an information environment in which people can make meaningful political, social and personal choices.</p>
+          <p>The topic arises from the so-called <strong>post-truth era</strong>, in which emotional narratives, manipulated images, targeted propaganda and algorithmically amplified rumours can spread faster than verified facts. Disinformation is not new: states have always used propaganda, secrecy and deception. What has changed is the speed, scale, precision and plausible deniability of the modern digital information environment.</p>
+          <p>Social media platforms, encrypted networks, recommender systems, generative AI and targeted advertising allow state-linked actors to influence foreign audiences, polarise societies, discredit institutions, undermine elections and obscure responsibility for human rights abuses. State-sponsored disinformation is especially difficult to address because it often operates through proxies, fake media outlets, bot networks or paid influencers rather than through official state statements.</p>
+          <p>The phrase <strong>Universal Right to Truth</strong> must be used carefully. International law already recognises a right to truth in specific contexts, especially for victims of gross human rights violations, enforced disappearances and armed conflict. However, there is not yet a single global human right to be protected from every false or misleading claim. Delegates must therefore decide whether to develop new norms, strengthen existing rights, or create practical mechanisms for protecting information integrity without undermining free expression.</p>
+        </div>
+      </details>
+
+      <details class="section" id="terms">
+        <summary><h2>3. Definition of Key Terms</h2></summary>
+        <div class="content">
+          <table>
+            <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Right to truth</strong></td><td>A legal and moral principle according to which victims, families and societies are entitled to know the facts about serious human rights violations, the fate of victims and the responsibility of perpetrators.</td></tr>
+              <tr><td><strong>Right to information</strong></td><td>The right of individuals to seek, receive and access information, especially information held by public authorities or needed for public participation.</td></tr>
+              <tr><td><strong>Factual information</strong></td><td>Information that can be tested against evidence, records, observations or reliable sources, unlike opinion or value judgement.</td></tr>
+              <tr><td><strong>Misinformation</strong></td><td>False or inaccurate information shared without necessarily intending to cause harm.</td></tr>
+              <tr><td><strong>Disinformation</strong></td><td>False, misleading or manipulated information shared deliberately in order to deceive, influence or cause harm.</td></tr>
+              <tr><td><strong>Malinformation</strong></td><td>Genuine information shared in a misleading or harmful context, for example through selective leaks, harassment or doxxing.</td></tr>
+              <tr><td><strong>State-sponsored disinformation</strong></td><td>A coordinated information operation planned, funded, directed or tolerated by a state or state-linked actor with the aim of deceiving domestic or foreign audiences.</td></tr>
+              <tr><td><strong>Foreign Information Manipulation and Interference (FIMI)</strong></td><td>Manipulative behaviour by foreign actors that is intentional, coordinated and harmful to democratic processes or public trust.</td></tr>
+              <tr><td><strong>Coordinated inauthentic behaviour</strong></td><td>The use of networks of fake accounts, bots or deceptive identities to make a campaign appear more popular, spontaneous or credible than it really is.</td></tr>
+              <tr><td><strong>Algorithmic amplification</strong></td><td>The way platform recommendation systems may increase the visibility of certain content because it produces engagement, even when that content is misleading or harmful.</td></tr>
+              <tr><td><strong>Deepfake</strong></td><td>Synthetic audio, image or video generated or altered by AI to make a person appear to say or do something they did not say or do.</td></tr>
+              <tr><td><strong>Media and information literacy</strong></td><td>The skills needed to find, evaluate, verify, create and share information responsibly.</td></tr>
+              <tr><td><strong>Legality, necessity and proportionality</strong></td><td>The human-rights test used to judge whether restrictions on expression are lawful, pursue a legitimate aim and go no further than necessary.</td></tr>
+              <tr><td><strong>Attribution</strong></td><td>The process of linking an information operation to a specific actor, such as a state agency, proxy group or coordinated network.</td></tr>
+              <tr><td><strong>Content moderation</strong></td><td>The rules and practices used by platforms to label, reduce, remove or otherwise manage user-generated content.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="section" id="legal">
+        <summary><h2>4. Historical and Legal Background</h2></summary>
+        <div class="content">
+          <h3>4.1 Truth, Human Rights and the United Nations</h3>
+          <p>The right to truth developed most clearly in response to enforced disappearances, armed conflict and gross human rights violations. Families of disappeared persons argued that not knowing the fate of their relatives was itself a continuing harm. Transitional justice processes, truth commissions and international human rights bodies later strengthened the connection between truth, remedy, justice and guarantees of non-recurrence.</p>
+          <p>This established right to truth is narrower than the broad claim discussed in this committee. It does not automatically mean that every citizen has a legally enforceable right to receive perfect factual information about all public issues. Nevertheless, it provides an important foundation: when a state hides atrocities, spreads false narratives about victims, destroys evidence or attacks journalists, the harm affects dignity, justice, memory and democratic participation.</p>
+
+          <h3>4.2 Freedom of Expression and the Right to Receive Information</h3>
+          <p>Article 19 of the Universal Declaration of Human Rights and Article 19 of the International Covenant on Civil and Political Rights protect the freedom to seek, receive and impart information and ideas through any media and regardless of frontiers. This means that access to information is already part of the international human rights framework.</p>
+          <p>However, Article 19 also protects expression that may be controversial, offensive or wrong. International law therefore does not allow governments to suppress speech simply because they disagree with it. Restrictions must be clearly provided by law, pursue a legitimate aim and be necessary and proportionate. Many broad “fake news” laws are controversial because they can give governments the power to criminalise criticism.</p>
+
+          <h3>4.3 From Propaganda to Digital Information Operations</h3>
+          <p>States have long used propaganda during wars, revolutions and diplomatic crises. The twenty-first century has transformed these practices. A state or state-linked network can now purchase targeted advertisements, create fake local media pages, coordinate bot networks, manipulate search results, impersonate activists or journalists and use AI-generated images to create a false sense of public opinion.</p>
+          <p>The digital environment also changes incentives. Platforms often reward content that generates attention, fear or anger. False or extreme material may therefore be amplified not because a platform supports it politically, but because its business model prioritises engagement. Delegates should distinguish between state responsibility for information operations and corporate responsibility for the design of systems that allow those operations to spread.</p>
+
+          <h3>4.4 The Rise of AI-Generated Disinformation</h3>
+          <p>Generative AI lowers the cost of producing persuasive false content. Deepfake speeches, forged battlefield images, fake screenshots, synthetic voice recordings and AI-written articles can be created quickly and in many languages. This creates new challenges for verification, especially during elections, armed conflict and public health emergencies when rapid decisions matter.</p>
+        </div>
+      </details>
+
+      <details class="section" id="issues">
+        <summary><h2>5. Main Issues for Debate</h2></summary>
+        <div class="content">
+          <div class="three-col">
+            <div class="card">
+              <span class="label rights">Human Rights</span>
+              <h4>Is Truth a Human Right?</h4>
+              <p>Delegates must decide whether the right to truth should remain limited to serious violations and transitional justice, or whether access to reliable public information should be treated as a broader democratic right.</p>
+            </div>
+            <div class="card">
+              <span class="label caution">Censorship Risk</span>
+              <h4>Freedom of Expression</h4>
+              <p>Any solution must avoid allowing governments to silence journalists, opposition parties, civil society or minority voices under the label of “anti-disinformation”.</p>
+            </div>
+            <div class="card">
+              <span class="label media">Digital Platforms</span>
+              <h4>Algorithmic Amplification</h4>
+              <p>Platforms may unintentionally amplify disinformation through engagement-driven recommender systems, opaque advertising tools and weak access for independent researchers.</p>
+            </div>
+          </div>
+
+          <h3>Additional Debate Areas</h3>
+          <table>
+            <thead><tr><th>Issue</th><th>Why It Matters</th><th>Possible UNGA Focus</th></tr></thead>
+            <tbody>
+              <tr><td>State-sponsored disinformation</td><td>State actors can manipulate foreign publics while denying responsibility.</td><td>Define prohibited conduct narrowly: intentional, coordinated, deceptive and harmful campaigns.</td></tr>
+              <tr><td>Election integrity</td><td>False narratives can undermine trust in voting, electoral authorities and peaceful transitions.</td><td>Promote rapid verification channels, transparency in political advertising and independent monitoring.</td></tr>
+              <tr><td>Public health information</td><td>Misinformation during emergencies can cost lives and erode trust in health institutions.</td><td>Support transparent public communication, health literacy and protection against coordinated false campaigns.</td></tr>
+              <tr><td>Journalism and fact-checking</td><td>Independent media are essential for public access to verified information.</td><td>Protect journalists, archives, whistleblowers and access-to-information laws.</td></tr>
+              <tr><td>AI-generated content</td><td>Synthetic media can impersonate leaders, forge evidence and flood the information space.</td><td>Encourage labelling, provenance tools, watermarking and research on detection.</td></tr>
+              <tr><td>Attribution and accountability</td><td>It is difficult to prove when a campaign is state-sponsored.</td><td>Support independent reporting, transparent evidence standards and rights-respecting accountability mechanisms.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="section" id="cases">
+        <summary><h2>6. Case Studies and Contemporary Examples</h2></summary>
+        <div class="content">
+          <div class="role-grid">
+            <div class="role-card">
+              <div class="seat">Russia, Ukraine and Wartime Information Operations</div>
+              <p>Russia’s full-scale invasion of Ukraine intensified global debates about wartime propaganda, denial of atrocities, fake narratives about sovereignty and the role of platforms in labelling state-affiliated media. The case demonstrates how disinformation can support military aggression and complicate international accountability.</p>
+            </div>
+            <div class="role-card">
+              <div class="seat">COVID-19 and the Infodemic</div>
+              <p>The pandemic showed that false information about health risks, vaccines and public authorities can undermine emergency responses. It also showed that governments must communicate transparently; secrecy and inconsistent messaging can strengthen conspiracy theories.</p>
+            </div>
+            <div class="role-card">
+              <div class="seat">Election Disinformation</div>
+              <p>Election periods are especially vulnerable to fake polling information, forged documents, false claims about voting procedures, deepfakes of candidates and coordinated harassment of election officials.</p>
+            </div>
+            <div class="role-card">
+              <div class="seat">Myanmar and Platform Responsibility</div>
+              <p>The spread of hate speech and incitement online in Myanmar raised serious questions about platform responsibility, local-language moderation and the danger of digital systems operating without adequate human-rights safeguards.</p>
+            </div>
+            <div class="role-card">
+              <div class="seat">AI Deepfakes in Public Life</div>
+              <p>Synthetic audio or video can be used to impersonate public officials, journalists, candidates or humanitarian actors. Even when debunked, such content may create a “liar’s dividend”, allowing real evidence to be dismissed as fake.</p>
+            </div>
+            <div class="role-card">
+              <div class="seat">Truth Commissions and Transitional Justice</div>
+              <p>Truth commissions in post-conflict and post-authoritarian contexts show that truth is not only about correcting facts. It is also about victims’ dignity, public memory, justice and guarantees that abuses will not be repeated.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="section" id="timeline">
+        <summary><h2>7. Timeline of Key Events</h2></summary>
+        <div class="content">
+          <table>
+            <thead><tr><th>Year</th><th>Event</th><th>Significance</th></tr></thead>
+            <tbody>
+              <tr><td>1948</td><td>Universal Declaration of Human Rights adopted.</td><td>Article 19 protects the right to seek, receive and impart information and ideas.</td></tr>
+              <tr><td>1966</td><td>International Covenant on Civil and Political Rights adopted.</td><td>Article 19 creates binding treaty obligations for states that ratify it.</td></tr>
+              <tr><td>1980s–1990s</td><td>Truth commissions expand in Latin America and other regions.</td><td>The right to truth becomes linked to victims, memory and accountability.</td></tr>
+              <tr><td>2006</td><td>Convention on Enforced Disappearance adopted.</td><td>Strengthens victims’ and families’ right to know the truth about disappearances.</td></tr>
+              <tr><td>2011</td><td>Human Rights Committee adopts General Comment No. 34.</td><td>Clarifies the scope of freedom of expression and lawful restrictions under ICCPR Article 19.</td></tr>
+              <tr><td>2016 onwards</td><td>Global concern grows about election interference and coordinated online manipulation.</td><td>Digital disinformation becomes a central democratic-security issue.</td></tr>
+              <tr><td>2020</td><td>COVID-19 “infodemic” becomes a global policy concern.</td><td>Shows the public-health consequences of false and misleading information.</td></tr>
+              <tr><td>2021</td><td>UN Special Rapporteur report on disinformation and freedom of expression.</td><td>Warns that anti-disinformation measures must not undermine human rights.</td></tr>
+              <tr><td>2022</td><td>Russia’s full-scale invasion of Ukraine.</td><td>Highlights the role of state narratives, media manipulation and platform responses during war.</td></tr>
+              <tr><td>2023</td><td>UNESCO issues Guidelines for the Governance of Digital Platforms.</td><td>Provides a human-rights-based framework for platform regulation.</td></tr>
+              <tr><td>2024</td><td>UN launches Global Principles for Information Integrity.</td><td>Frames information integrity as a global public good requiring multistakeholder action.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="section" id="action">
+        <summary><h2>8. Previous International Action</h2></summary>
+        <div class="content">
+          <h3>United Nations and Human Rights Bodies</h3>
+          <ul>
+            <li><strong>UDHR Article 19</strong> and <strong>ICCPR Article 19</strong> protect the right to seek, receive and impart information and ideas.</li>
+            <li>The <strong>Human Rights Committee’s General Comment No. 34</strong> clarifies that restrictions on expression must meet the tests of legality, necessity and proportionality.</li>
+            <li>The <strong>right to truth</strong> has been recognised in relation to victims of enforced disappearance, gross human rights violations and serious violations of international humanitarian law.</li>
+            <li>The <strong>UN Special Rapporteur on freedom of expression</strong> has warned that disinformation is harmful but that overbroad “fake news” laws can be more dangerous.</li>
+          </ul>
+
+          <h3>UNESCO and Information Integrity</h3>
+          <p>UNESCO has emphasised media and information literacy, journalism safety and platform governance. Its Guidelines for the Governance of Digital Platforms recommend transparency, due process, risk assessments and human-rights safeguards for platform regulation.</p>
+
+          <h3>Regional and Multistakeholder Measures</h3>
+          <p>The European Union’s Digital Services Act, the EU Code of Practice on Disinformation, OSCE freedom-of-expression work and Council of Europe standards provide examples of regional attempts to regulate online harms while protecting fundamental rights. These models may guide delegates, but they cannot simply be copied globally without considering different political systems, levels of development and risks of abuse.</p>
+        </div>
+      </details>
+
+      <details class="section" id="blocs">
+        <summary><h2>9. Possible Bloc Positions</h2></summary>
+        <div class="content">
+          <p class="small"><strong>Important:</strong> blocs are strategic tendencies, not fixed teams. Delegates must research their assigned country’s actual policy, alliances, domestic laws and diplomatic priorities.</p>
+          <table>
+            <thead><tr><th>Bloc / Tendency</th><th>Likely Priorities</th><th>Possible Concerns</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Liberal-democratic and rights-focused states</strong></td><td>Protect election integrity, independent journalism, platform transparency and civil society.</td><td>May resist vague state control over truth and support strict safeguards against censorship.</td></tr>
+              <tr><td><strong>States emphasising sovereignty and information security</strong></td><td>Protect domestic stability, national security and control over foreign information interference.</td><td>May prefer stronger state authority over platforms and information flows.</td></tr>
+              <tr><td><strong>Global South and developing states</strong></td><td>Capacity building, digital inclusion, protection from external manipulation and linguistic equity.</td><td>May worry that powerful states and platforms dominate definitions of truth.</td></tr>
+              <tr><td><strong>Small states and election-vulnerable democracies</strong></td><td>Rapid response to foreign interference, technical assistance and protection of electoral systems.</td><td>May lack resources to detect sophisticated influence operations.</td></tr>
+              <tr><td><strong>Platform-hosting or technology-exporting states</strong></td><td>Innovation, corporate responsibility, transparency standards and manageable regulation.</td><td>May resist rules that fragment the internet or create excessive liability for platforms.</td></tr>
+              <tr><td><strong>Conflict-affected and transitional justice states</strong></td><td>Truth about atrocities, archives, victim dignity, documentation and accountability.</td><td>May emphasise the link between disinformation, denial and impunity.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="section" id="solutions">
+        <summary><h2>10. Possible Solutions</h2></summary>
+        <div class="content">
+          <div class="portfolio-list">
+            <details class="portfolio-card" open>
+              <summary><h3>10.1 Normative Framework for the Right to Truth</h3></summary>
+              <div class="portfolio-body">
+                <ul>
+                  <li>Affirm that access to reliable information is essential for human dignity, democratic participation, public health, peace and sustainable development.</li>
+                  <li>Recognise the existing right to truth for victims of gross human rights violations while encouraging further development of norms on public access to factual information.</li>
+                  <li>Define state-sponsored disinformation narrowly as intentional, coordinated and deceptive conduct by or on behalf of a state.</li>
+                  <li>Require anti-disinformation measures to include legality, necessity, proportionality, non-discrimination and independent review.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="portfolio-card">
+              <summary><h3>10.2 Platform and Algorithmic Transparency</h3></summary>
+              <div class="portfolio-body">
+                <ul>
+                  <li>Encourage large platforms to maintain public political-ad libraries, disclose state-affiliated media labels and report coordinated inauthentic behaviour.</li>
+                  <li>Create standards for independent researcher access to platform data with privacy safeguards.</li>
+                  <li>Require risk assessments before major platform changes, during elections, conflicts and public health emergencies.</li>
+                  <li>Promote clear notice-and-appeal mechanisms when content is removed, labelled or reduced in visibility.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="portfolio-card">
+              <summary><h3>10.3 AI and Synthetic Media Safeguards</h3></summary>
+              <div class="portfolio-body">
+                <ul>
+                  <li>Support provenance tools, watermarking and labelling for AI-generated political or public-interest content.</li>
+                  <li>Establish rapid verification channels between election authorities, platforms, journalists and civil society.</li>
+                  <li>Discourage AI-generated impersonation of public officials, candidates, journalists or humanitarian actors.</li>
+                  <li>Fund public-interest research on deepfake detection in multiple languages and low-resource media environments.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="portfolio-card">
+              <summary><h3>10.4 Media Literacy and Public Resilience</h3></summary>
+              <div class="portfolio-body">
+                <ul>
+                  <li>Integrate media and information literacy into school curricula, adult education and public-service campaigns.</li>
+                  <li>Support independent public-interest journalism, local media and fact-checking networks.</li>
+                  <li>Protect journalists, whistleblowers, archives and access-to-information systems as infrastructure of truth.</li>
+                  <li>Create public emergency communication plans that provide timely, transparent and evidence-based information during crises.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="portfolio-card">
+              <summary><h3>10.5 International Cooperation and Accountability</h3></summary>
+              <div class="portfolio-body">
+                <ul>
+                  <li>Request regular Secretary-General reports on foreign information manipulation and rights-respecting responses.</li>
+                  <li>Encourage states to disclose state-funded foreign influence activities and prohibit covert payments or fake media fronts.</li>
+                  <li>Consider targeted diplomatic measures against officials and entities credibly linked to serious cross-border information operations.</li>
+                  <li>Develop capacity-building programmes so smaller states can detect coordinated campaigns and protect elections.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </details>
+
+      <details class="section" id="questions">
+        <summary><h2>11. Questions a Resolution Must Answer</h2></summary>
+        <div class="content">
+          <ol>
+            <li>Should the General Assembly recognise access to factual information as a human right, or should it strengthen existing rights to truth, information and expression?</li>
+            <li>How can delegates define state-sponsored disinformation without criminalising ordinary error, satire, journalism or political disagreement?</li>
+            <li>What forms of state conduct should be prohibited: covert funding, fake accounts, forged documents, deepfakes, bot networks or all of the above?</li>
+            <li>How should a resolution balance the right to truth with freedom of expression under ICCPR Article 19?</li>
+            <li>Should platforms be required to disclose how their algorithms amplify political content?</li>
+            <li>What obligations should platforms have during elections, armed conflicts and public health emergencies?</li>
+            <li>How can AI-generated political deepfakes be labelled or restricted without limiting legitimate expression?</li>
+            <li>Who should determine attribution when an information operation is suspected to be state-sponsored?</li>
+            <li>What role should UNESCO, OHCHR, the Secretary-General or an independent expert mechanism play in monitoring information integrity?</li>
+            <li>How can developing states receive technical assistance without accepting external control over their information space?</li>
+            <li>Should there be consequences for states that repeatedly sponsor covert disinformation campaigns abroad?</li>
+            <li>How can public-interest journalism, archives, education and media literacy be protected as long-term pillars of the right to truth?</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="section" id="sources">
+        <summary><h2>12. Bibliography and Useful Research Starting Points</h2></summary>
+        <div class="content">
+          <p>Delegates should use these sources as starting points and then research the position, domestic laws and diplomatic priorities of their assigned country.</p>
+          <table>
+            <thead><tr><th>Source</th><th>Why It Is Useful</th></tr></thead>
+            <tbody>
+              <tr><td>Universal Declaration of Human Rights</td><td>Foundation for Article 19 and the right to seek, receive and impart information.</td></tr>
+              <tr><td>International Covenant on Civil and Political Rights</td><td>Binding treaty framework for freedom of expression and legitimate restrictions.</td></tr>
+              <tr><td>Human Rights Committee General Comment No. 34</td><td>Clarifies how Article 19 should be interpreted.</td></tr>
+              <tr><td>International Convention for the Protection of All Persons from Enforced Disappearance</td><td>Key source for the narrower right to truth.</td></tr>
+              <tr><td>UN Global Principles for Information Integrity</td><td>Current UN framework for information integrity and public trust.</td></tr>
+              <tr><td>UNESCO Guidelines for the Governance of Digital Platforms</td><td>Human-rights-based platform governance, transparency and due process.</td></tr>
+              <tr><td>UN Special Rapporteur report on disinformation and freedom of expression</td><td>Important balance between combating disinformation and avoiding censorship.</td></tr>
+              <tr><td>OSCE / UN / OAS / ACHPR Joint Declaration on Fake News, Disinformation and Propaganda</td><td>Rights-based principles for responding to false information.</td></tr>
+              <tr><td>European Union Digital Services Act</td><td>Example of platform risk assessments, transparency duties and user protections.</td></tr>
+              <tr><td>WHO materials on infodemic management</td><td>Useful for public health misinformation and crisis communication.</td></tr>
+              <tr><td>RAND Truth Decay project</td><td>Conceptual background on declining trust in facts and institutions.</td></tr>
+              <tr><td>Academic literature on the right to truth</td><td>Useful for debating whether truth can become a wider human right.</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Suggested Research Links</h3>
+          <ul>
+            <li><a href="https://www.un.org/en/about-us/universal-declaration-of-human-rights">Universal Declaration of Human Rights</a></li>
+            <li><a href="https://www.ohchr.org/en/instruments-mechanisms/instruments/international-covenant-civil-and-political-rights">International Covenant on Civil and Political Rights</a></li>
+            <li><a href="https://www.ohchr.org/en/documents/general-comments-and-recommendations/general-comment-no-34-article-19-freedoms-opinion-and-expression">Human Rights Committee General Comment No. 34</a></li>
+            <li><a href="https://www.un.org/en/information-integrity">United Nations Global Principles for Information Integrity</a></li>
+            <li><a href="https://www.unesco.org/en/internet-conference/guidelines">UNESCO Guidelines for the Governance of Digital Platforms</a></li>
+            <li><a href="https://www.who.int/health-topics/infodemic">WHO Infodemic Management</a></li>
+            <li><a href="https://www.osce.org/fom/302796">Joint Declaration on Freedom of Expression and Fake News, Disinformation and Propaganda</a></li>
+            <li><a href="https://digital-strategy.ec.europa.eu/en/policies/digital-services-act">European Union Digital Services Act</a></li>
+            <li><a href="https://www.rand.org/research/projects/truth-decay.html">RAND Truth Decay</a></li>
+            <li><a href="https://international-review.icrc.org/articles/right-truth-international-law-fact-or-fiction">Yasmin Naqvi, The Right to the Truth in International Law</a></li>
+          </ul>
+        </div>
+      </details>
+    </main>
+
+    <footer>
+      ✨✍️ Created by Panagiotis Domvros, English and Drama Instructor, President of PyleaMUN, All Rights Reserved ✍️✨
+    </footer>
+  </div>
+
+  <script>
+    function openAll(){document.querySelectorAll('details').forEach(d=>d.open=true)}
+    function closeAll(){document.querySelectorAll('details').forEach(d=>d.open=false)}
+    function printGuide(){openAll(); setTimeout(()=>window.print(), 100)}
+    document.querySelectorAll('a[href^="#"]').forEach(link=>{
+      link.addEventListener('click', e=>{
+        const target=document.querySelector(link.getAttribute('href'));
+        if(target && target.tagName.toLowerCase()==='details'){target.open=true;}
+      });
+    });
+  </script>
+</body>
+</html>
