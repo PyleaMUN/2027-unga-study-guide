@@ -433,7 +433,7 @@
   <script>
     function openAll(){document.querySelectorAll('details').forEach(d=>d.open=true)}
     function closeAll(){document.querySelectorAll('details').forEach(d=>d.open=false)}
-    function printGuide(){openAll(); setTimeout(()=>window.print(), 100)}
+    function printGuide(){window.open('PyleaMUN%202027%20UNGA%20Study%20Guide.pdf', '_blank', 'noopener')}
     document.querySelectorAll('a[href^="#"]').forEach(link=>{
       link.addEventListener('click', e=>{
         const target=document.querySelector(link.getAttribute('href'));
